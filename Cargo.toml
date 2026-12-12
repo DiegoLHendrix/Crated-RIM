@@ -1,0 +1,20 @@
+[workspace]
+resolver = "2"
+members = ["crates/crated-core"]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.99.0"
+
+[workspace.dependencies]
+rusqlite = { version = "0.41.1", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+directories = "5"
+tracing = "0.1"
+
+[profile.dev.build-override]
+debug = true
+
+[profile.release.build-override]
+codegen-units = 256

@@ -1,0 +1,6 @@
+# Build and test artifacts
+target/
+
+# IDE files
+.idea/
+.vscode/

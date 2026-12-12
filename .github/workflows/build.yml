@@ -1,0 +1,29 @@
+name: Build and Test
+
+on: [push, pull_request]
+
+env:
+    CARGO_TERM_COLOR: always
+
+jobs:
+    build:
+        runs-on: windows-latest
+
+        steps:
+            - uses: actions/checkout@v3
+
+            - name: Temporarily modify the rust toolchain version
+              run: rustup override set nightly
+
+            - name: Output Rust version
+              run: rustup --version
+
+            # Cache cargo dependencies to speed up subsequent runs
+            - name: Cache Cargo dependencies
+              uses: Swatinem/rust-cache@v2
+
+            - name: Build
+              run: cargo +nightly build --verbose --all-targets
+
+            - name: Run tests
+              run: cargo +nightly test --verbose --all-targets --all-features
