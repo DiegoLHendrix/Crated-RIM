@@ -64,13 +64,30 @@ fn test_hierarchy() {
         vec![
             LocationData::new("308 Negra Arroyo Lane".to_string(), "Work".to_string()),
             LocationData::new("537 Paper Street".to_string(), "Home".to_string()),
+            LocationData::new("1007 Mountain Drive".to_string(), "Other".to_string()),
         ],
     )
     .expect("add location failed");
 
-    let locations = get_all_locations(&config).expect("Failed to get locations");
+    let mut locations = get_all_locations(&config).expect("Failed to get locations");
 
     for location in &locations {
-        println!("{}", location.name)
+        println!("Location name: {}", location.name)
     }
+
+    let mut location_id =
+        get_location_id(&config, "308 Negra Arroyo Lane").expect("get location id failed");
+    assert!(
+        location_id > 0,
+        "location id should be greater than 0, got {}",
+        location_id
+    );
+    println!("location 1 id: {}", location_id);
+
+    location_id = 3;
+    locations[2].name = String::from("Wayne Manor");
+
+    let new_location_name =
+        update_location(&config, location_id, &locations[2]).expect("failed to update location");
+    println!("Location name is now set to {}", new_location_name);
 }
