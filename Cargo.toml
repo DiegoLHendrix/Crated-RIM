@@ -1,0 +1,23 @@
+[workspace]
+resolver = "3"
+members = ["crates/crated-core"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100.0"
+license = "AGPL-3.0-only"
+publish = false
+
+[workspace.dependencies]
+tracing = "0.1.45"
+thiserror = "2.0.21"
+
+[profile.dev.build-override]
+debug = true
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+opt-level = 3
+strip = "debuginfo"
