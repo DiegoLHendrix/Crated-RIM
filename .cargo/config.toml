@@ -1,0 +1,12 @@
+# Tell rustc to enable the crt-static target feature, which links
+# Microsoft Visual C++ runtime library statically into the .exe 
+# or .dll instead of dynamically linking external 
+# VC++ Redistributable DLLs
+[target.'cfg(all(windows, target_env = "msvc"))']
+rustflags = ["-C", "target-feature=+crt-static"]
+
+[env]
+WORKSPACE_DIR = { value = "", relative = true }
+
+[alias]
+lint = "clippy --workspace --all-targets -- -D warnings"

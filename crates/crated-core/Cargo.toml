@@ -1,0 +1,19 @@
+[package]
+name = "crated-core"
+description = "UI-independent database managing for Crated"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+rusqlite = { version = "0.43.0", features = ["bundled"] }
+rusqlite_migration = "2.9.0"
+serde = { version = "1", features = ["derive"] }
+toml = "1"
+thiserror = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+tracing-subscriber = "0.3.23"
