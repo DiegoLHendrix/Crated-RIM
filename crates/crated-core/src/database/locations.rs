@@ -24,6 +24,7 @@ impl Database {
         Ok(self.conn.last_insert_rowid())
     }
 
+    /// Find a location using the `SearchKey` enum.
     pub fn find_location(&self, key: SearchKey) -> Result<Option<Location>> {
         let (sql, param): (&str, rusqlite::types::Value) = match key {
             SearchKey::Name(name) => (
@@ -36,17 +37,21 @@ impl Database {
         Ok(self.conn.query_row(sql, [param], from_row).optional()?)
     }
 
+    /// Find a location based on its id.
+    /// Return `Option<Location>`
     pub fn get_location(&self, id: i64) -> Result<Option<Location>> {
         let sql = "SELECT * FROM locations WHERE id = ?1";
         Ok(self.conn.query_row(sql, [id], from_row).optional()?)
     }
 
+    /// Returns a vector with the data from all the locations.
     pub fn get_all_locations(&self) -> Result<Vec<Location>> {
         let mut stmt = self.conn.prepare("SELECT * FROM locations ORDER BY name")?;
         let rows = stmt.query_map([], from_row)?;
         Ok(rows.collect::<rusqlite::Result<_>>()?)
     }
 
+    /// Update a locations data
     pub fn update_location(&self, location: &Location) -> Result<()> {
         let changed = self.conn.execute(
             "UPDATE locations SET name = ?1, category = ?2 WHERE id = ?3",
@@ -55,6 +60,7 @@ impl Database {
         expect_one(changed, "location", location.id)
     }
 
+    /// Delete a location based on id.
     /// Also deletes the location's rooms, subrooms and items.
     pub fn delete_location(&self, id: i64) -> Result<()> {
         let changed = self
