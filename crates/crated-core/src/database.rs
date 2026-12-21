@@ -6,6 +6,7 @@ use crate::error::{CoreError, Result};
 
 mod locations;
 mod migrations;
+mod rooms;
 
 pub struct Database {
     pub(crate) conn: Connection,

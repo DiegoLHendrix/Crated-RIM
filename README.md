@@ -27,7 +27,7 @@ toolchain, with `rustfmt` and `clippy`, the first time you build.
 ```bash
 cargo test            # unit, integration and doc tests
 cargo test --doc      # doc tests only
-cargo clippy --all-targets
+cargo lint            # alias for cargo clippy --workspace --all-targets -- -D warnings
 cargo fmt --check
 ```
 

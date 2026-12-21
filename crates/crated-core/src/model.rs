@@ -1,4 +1,5 @@
 pub mod location;
+pub mod room;
 
 /// Enum for searching through the database based on name or id.
 ///

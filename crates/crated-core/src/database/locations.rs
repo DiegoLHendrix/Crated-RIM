@@ -24,8 +24,8 @@ impl Database {
         Ok(self.conn.last_insert_rowid())
     }
 
-    /// Find a location using the `SearchKey` enum.
-    pub fn find_location(&self, key: SearchKey) -> Result<Option<Location>> {
+    /// Search for a location using the `SearchKey` enum.
+    pub fn search_location(&self, key: SearchKey) -> Result<Option<Location>> {
         let (sql, param): (&str, rusqlite::types::Value) = match key {
             SearchKey::Name(name) => (
                 "SELECT * FROM locations WHERE name = ?1",
